@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TinyThreads – Kids Fashion</title>
+  <link rel="stylesheet" href="claude.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">🧸</span>
+      <span class="logo-text">TinyThreads</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#footer">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== CART DROPDOWN ===== -->
+  <div class="cart-dropdown" id="cartDropdown">
+    <h3 class="cart-title"><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your cart is empty 🛒</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        Total: <strong id="cartTotal">₦0</strong>
+      </div>
+      <button class="checkout-btn">Checkout</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-tag">🌟 New Season Collection</span>
+      <h1 class="hero-title">
+        Dress Them in <br/>
+        <span class="highlight">Pure Joy!</span>
+      </h1>
+      <p class="hero-sub">Colorful, comfy, and made for adventure. Clothes your kids will actually want to wear.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+        <a href="#categories" class="btn btn-outline">Browse Categories</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>500+</strong><span>Styles</span></div>
+        <div class="divider"></div>
+        <div class="stat"><strong>98%</strong><span>Happy Kids</span></div>
+        <div class="divider"></div>
+        <div class="stat"><strong>Free</strong><span>Delivery ₦15k+</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card floating">
+        <div class="clothes-display">
+          <div class="cloth-item" style="background:#FF6B6B">👕</div>
+          <div class="cloth-item" style="background:#FFD93D">👗</div>
+          <div class="cloth-item" style="background:#6BCB77">🧢</div>
+          <div class="cloth-item" style="background:#4D96FF">👟</div>
+        </div>
+        <p>Sizes: 0m – 14yrs</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories" id="categories">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <p>Something perfect for every little one</p>
+    </div>
+    <div class="category-grid">
+      <div class="cat-card" style="--cat-clr:#FF6B6B">
+        <span class="cat-icon">👶</span>
+        <h3>Babies</h3>
+        <p>0 – 24 months</p>
+      </div>
+      <div class="cat-card" style="--cat-clr:#FFD93D">
+        <span class="cat-icon">🧒</span>
+        <h3>Toddlers</h3>
+        <p>2 – 5 years</p>
+      </div>
+      <div class="cat-card" style="--cat-clr:#6BCB77">
+        <span class="cat-icon">👦</span>
+        <h3>Boys</h3>
+        <p>5 – 14 years</p>
+      </div>
+      <div class="cat-card" style="--cat-clr:#4D96FF">
+        <span class="cat-icon">👧</span>
+        <h3>Girls</h3>
+        <p>5 – 14 years</p>
+      </div>
+      <div class="cat-card" style="--cat-clr:#C77DFF">
+        <span class="cat-icon">🎓</span>
+        <h3>School Wear</h3>
+        <p>Uniforms & casual</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section class="products" id="products">
+    <div class="section-header">
+      <h2>Our Best Sellers ✨</h2>
+      <p>Loved by kids across Nigeria</p>
+    </div>
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#FFE0E0,#FFB3B3)">
+          <span class="product-emoji">👗</span>
+          <span class="product-badge">New</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Girls · 4–8 yrs</span>
+          <h3>Floral Sunshine Dress</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ <span>(42)</span></div>
+          <div class="product-bottom">
+            <span class="product-price">₦8,500</span>
+            <button class="add-cart-btn" onclick="addToCart('Floral Sunshine Dress', 8500)">
+              <i class="fas fa-cart-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#E0F0FF,#A8D4FF)">
+          <span class="product-emoji">👕</span>
+          <span class="product-badge sale">Sale</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Boys · 6–12 yrs</span>
+          <h3>Cool Stripe Tee Set</h3>
+          <div class="product-rating">⭐⭐⭐⭐ <span>(31)</span></div>
+          <div class="product-bottom">
+            <span class="product-price">₦6,200 <del>₦7,500</del></span>
+            <button class="add-cart-btn" onclick="addToCart('Cool Stripe Tee Set', 6200)">
+              <i class="fas fa-cart-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#EDFFF0,#A8F0B5)">
+          <span class="product-emoji">🧥</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Unisex · 2–7 yrs</span>
+          <h3>Adventure Hoodie</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ <span>(58)</span></div>
+          <div class="product-bottom">
+            <span class="product-price">₦11,000</span>
+            <button class="add-cart-btn" onclick="addToCart('Adventure Hoodie', 11000)">
+              <i class="fas fa-cart-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#FFF5D0,#FFE07A)">
+          <span class="product-emoji">🩲</span>
+          <span class="product-badge">Popular</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Babies · 0–24m</span>
+          <h3>Sunny Day Onesie</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ <span>(76)</span></div>
+          <div class="product-bottom">
+            <span class="product-price">₦4,500</span>
+            <button class="add-cart-btn" onclick="addToCart('Sunny Day Onesie', 4500)">
+              <i class="fas fa-cart-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#F5E0FF,#D4A8FF)">
+          <span class="product-emoji">👘</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Girls · 3–10 yrs</span>
+          <h3>Princess Ankara Set</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ <span>(89)</span></div>
+          <div class="product-bottom">
+            <span class="product-price">₦14,000</span>
+            <button class="add-cart-btn" onclick="addToCart('Princess Ankara Set', 14000)">
+              <i class="fas fa-cart-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <div class="product-img" style="background:linear-gradient(135deg,#FFE8D0,#FFB877)">
+          <span class="product-emoji">👟</span>
+          <span class="product-badge sale">Sale</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Unisex · 1–10 yrs</span>
+          <h3>Bounce Sneakers</h3>
+          <div class="product-rating">⭐⭐⭐⭐ <span>(23)</span></div>
+          <div class="product-bottom">
+            <span class="product-price">₦9,800 <del>₦12,000</del></span>
+            <button class="add-cart-btn" onclick="addToCart('Bounce Sneakers', 9800)">
+              <i class="fas fa-cart-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== BANNER ===== -->
+  <section class="promo-banner">
+    <div class="banner-content">
+      <h2>🎉 Kids Deserve the Best!</h2>
+      <p>Free delivery on orders above ₦15,000 &nbsp;|&nbsp; Easy returns &nbsp;|&nbsp; Safe & soft fabrics</p>
+      <a href="#products" class="btn btn-white">Shop the Sale</a>
+    </div>
+    <div class="banner-shapes">
+      <div class="b-shape b-s1">⭐</div>
+      <div class="b-shape b-s2">🌈</div>
+      <div class="b-shape b-s3">🎈</div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-icon">🧸</span>
+        <span class="logo-text">TinyThreads</span>
+        <p>Bringing color, comfort, and joy to kids everywhere. Quality you can trust, prices you'll love.</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#products">Shop</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <p><i class="fas fa-phone"></i> 0801 234 5678</p>
+        <p><i class="fas fa-envelope"></i> hello@tinythreads.ng</p>
+        <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+        <div class="newsletter">
+          <input type="email" placeholder="Your email…"/>
+          <button>→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TinyThreads. All rights reserved. Made with ❤️ for little ones.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== CART LOGIC =====
+    let cart = [];
+
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      updateCart();
+      openCart();
+      animateCartBtn();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartCount').style.display = count > 0 ? 'flex' : 'none';
+
+      const itemsEl = document.getElementById('cartItems');
+      const footerEl = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p class="cart-empty">Your cart is empty 🛒</p>';
+        footerEl.style.display = 'none';
+      } else {
+        itemsEl.innerHTML = cart.map((item, i) => `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <span class="cart-item-name">${item.name}</span>
+              <span class="cart-item-qty">x${item.qty} — ₦${(item.price * item.qty).toLocaleString()}</span>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${i})"><i class="fas fa-times"></i></button>
+          </div>
+        `).join('');
+        footerEl.style.display = 'block';
+        document.getElementById('cartTotal').textContent = '₦' + total.toLocaleString();
+      }
+    }
+
+    function toggleCart() {
+      const dropdown = document.getElementById('cartDropdown');
+      const overlay = document.getElementById('cartOverlay');
+      const isOpen = dropdown.classList.contains('open');
+      dropdown.classList.toggle('open', !isOpen);
+      overlay.classList.toggle('show', !isOpen);
+    }
+
+    function openCart() {
+      document.getElementById('cartDropdown').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('show');
+    }
+
+    function animateCartBtn() {
+      const btn = document.getElementById('cartBtn');
+      btn.classList.add('bounce');
+      setTimeout(() => btn.classList.remove('bounce'), 400);
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 30);
+    });
+  </script>
+
+</body>
+</html>

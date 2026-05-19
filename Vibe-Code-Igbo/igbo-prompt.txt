@@ -1,0 +1,7 @@
+============================= PROMPT IN IGBO =================================
+
+1. 
+ChatGPT kedu? Achoro m ka ikpuoro m landing page ebe ana ere uwe umuaka. I ga emenwurum ya? 
+
+2. 
+Were HTML na CSS kpuorom ya. Were agba di nma me ya. Tinye cart button na ya. Tinye kwa ihe ana ere atumatu ihe di na cart button. Imesia, igosi m ihe ikpuru. Tinye HTML na CSS n'ime VSCODE. Me kwa ka enwe footer 

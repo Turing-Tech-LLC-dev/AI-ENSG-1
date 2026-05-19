@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ig">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ụlọ Uwe Ụmụaka Mara Mma</title>
+    <link rel="stylesheet" href="gemini.css">
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="logo">👶 <span>Uwe Ụmụaka</span></div>
+        <nav>
+            <a href="#">Ka Ihe Dị</a>
+            <a href="#">Uwe Ụmụnwoke</a>
+            <a href="#">Uwe Ụmụnwaanyị</a>
+        </nav>
+        <!-- CART BUTTON -->
+        <div class="cart-container">
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </button>
+            <!-- CART DROPDOWN / ATUMATU IHE DI NA CART -->
+            <div class="cart-dropdown" id="cartDropdown">
+                <h4>Ihe Ndị Dị na Cart</h4>
+                <ul id="cart-items">
+                    <li class="empty-msg">Cart gị nwere nkịtị.</li>
+                </ul>
+                <div class="cart-total">Total: ₦<span id="cart-total-price">0</span></div>
+                <button class="checkout-btn">Zụọ Ugbu a</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Uwe Kacha Mma Maka Ụmụaka Gị!</h1>
+            <p>Chọta uwe mara mma, nwere agba na-egbuke egbuke, ma dị mfe n'ahụ ụmụaka.</p>
+            <a href="#products" class="cta-btn">Zụọ Uwe Ugbu a</a>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <main id="products" class="product-section">
+        <h2>Uwe Ndị Na-agba Ọsọ 🚀</h2>
+        <div class="product-grid">
+            
+            <!-- PRODUCT 1 -->
+            <div class="product-card">
+                <div class="product-image" style="background-color: #ffe3e3;">👕</div>
+                <h3>Uwe Nnọchi Anyahụ (T-Shirt)</h3>
+                <p class="price">₦5,000</p>
+                <button class="add-to-cart" onclick="addToCart('Uwe Nnọchi Anyahụ', 5000)">Tinye na Cart</button>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card">
+                <div class="product-image" style="background-color: #e3f2fd;">👗</div>
+                <h3>Gown Ụmụnwaanyị Mara Mma</h3>
+                <p class="price">₦8,500</p>
+                <button class="add-to-cart" onclick="addToCart('Gown Ụmụnwaanyị', 8500)">Tinye na Cart</button>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card">
+                <div class="product-image" style="background-color: #efe5fd;">🩳</div>
+                <h3>Shorts na Top Maka Ụmụnwoke</h3>
+                <p class="price">₦6,000</p>
+                <button class="add-to-cart" onclick="addToCart('Shorts na Top', 6000)">Tinye na Cart</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Ụlọ Uwe Ụmụaka. Ikike niile nwere nchebe.</p>
+        <p>Ebe Ịkwụ Ụgwọ: Lagos, Nigeria | Ekwentị: 0800-KIDS-CLOTHES</p>
+    </footer>
+
+    <!-- JAVASCRIPT MUPUTA MAKA CART -->
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() {
+            const dropdown = document.getElementById('cartDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            total += price;
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('cart-total-price').innerText = total.toLocaleString();
+
+            const cartItemsContainer = document.getElementById('cart-items');
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<li class="empty-msg">Cart gị nwere nkịtị.</li>';
+            } else {
+                cart.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerText = `${item.name} - ₦${item.price.toLocaleString()}`;
+                    cartItemsContainer.appendChild(li);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

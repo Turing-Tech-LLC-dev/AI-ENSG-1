@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ig">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Uwa Umuaka - Ebe Ana Ere Uwe Umuaka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Poppins', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #fef9e4 0%, #fff5e9 100%);
+            color: #2d2f36;
+            scroll-behavior: smooth;
+        }
+
+        /* container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header & navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 3px solid #ffe0a3;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #f9a826, #f76c6c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 8px rgba(247, 108, 108, 0.2);
+        }
+
+        .logo p {
+            font-size: 0.85rem;
+            color: #f5a65b;
+            font-weight: bold;
+        }
+
+        /* cart button style */
+        .cart-btn-wrapper {
+            position: relative;
+        }
+
+        .cart-button {
+            background: #ffedd5;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #b45309;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 14px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .cart-button:hover {
+            background: #fde68a;
+            transform: scale(1.02);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-icon {
+            font-size: 1.5rem;
+        }
+
+        .cart-count {
+            background-color: #f97316;
+            color: white;
+            border-radius: 50px;
+            padding: 2px 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-left: 4px;
+        }
+
+        /* hero banner */
+        .hero {
+            background: linear-gradient(120deg, #ffe6c7, #ffcf9a);
+            margin: 30px 0 40px 0;
+            border-radius: 64px 32px 64px 32px;
+            padding: 40px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-text h2 {
+            font-size: 2.5rem;
+            color: #b45309;
+            margin-bottom: 16px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #7b3f00;
+            max-width: 450px;
+            font-weight: 500;
+        }
+
+        .hero-emoji {
+            font-size: 5rem;
+            background: white;
+            border-radius: 100px;
+            padding: 10px 20px;
+            box-shadow: 0 10px 0 #ffb347;
+        }
+
+        /* section title */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 48px 0 28px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title span {
+            background: #fff1ce;
+            padding: 8px 30px;
+            border-radius: 60px;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        /* products grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 32px;
+            margin: 20px 0 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 48px 24px 48px 24px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            border: 1px solid rgba(255, 200, 130, 0.4);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 35px rgba(249, 115, 22, 0.15);
+        }
+
+        .product-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff4e4;
+        }
+
+        .product-emoji {
+            font-size: 80px;
+            background: #fdf3e0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-info {
+            padding: 20px 18px 24px;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #4b2e1a;
+        }
+
+        .product-desc {
+            color: #6b4c2c;
+            font-size: 0.9rem;
+            margin: 8px 0 12px;
+            line-height: 1.4;
+        }
+
+        .price-cart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .price {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .price small {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #8b6946;
+        }
+
+        .add-to-cart {
+            background: #f9a826;
+            border: none;
+            font-size: 1.1rem;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.1s linear;
+            font-family: inherit;
+        }
+
+        .add-to-cart:hover {
+            background: #f57c00;
+            transform: scale(0.98);
+        }
+
+        /* cart modal overlay */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+
+        .cart-overlay.open {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .cart-modal {
+            background: #fffef7;
+            width: 90%;
+            max-width: 550px;
+            max-height: 80vh;
+            border-radius: 56px 32px 56px 32px;
+            padding: 24px 20px 30px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 2px solid #ffce89;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 12px;
+            border-bottom: 3px dashed #ffc489;
+        }
+
+        .cart-header h3 {
+            font-size: 1.8rem;
+            color: #b45309;
+        }
+
+        .close-cart {
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-weight: bold;
+            color: #f97316;
+        }
+
+        .cart-items-list {
+            flex: 1;
+            overflow-y: auto;
+            margin: 20px 0;
+            padding-right: 6px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff2e2;
+            margin-bottom: 12px;
+            padding: 12px 16px;
+            border-radius: 40px;
+        }
+
+        .cart-item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-title {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .cart-item-price {
+            font-size: 0.85rem;
+            color: #d97706;
+        }
+
+        .item-quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-quantity-control button {
+            background: #ffe0b5;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #b45309;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-top: 2px solid #fcd38d;
+            padding-top: 15px;
+            margin-top: 8px;
+        }
+
+        .empty-cart-msg {
+            text-align: center;
+            padding: 30px 0;
+            color: #c27e3a;
+            font-size: 1.2rem;
+        }
+
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .clear-cart-btn, .checkout-btn {
+            padding: 12px 0;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 48%;
+            transition: 0.1s;
+        }
+
+        .clear-cart-btn {
+            background: #ffe1c6;
+            color: #ad5f2a;
+        }
+
+        .checkout-btn {
+            background: #f9a826;
+            color: white;
+        }
+
+        /* footer */
+        .footer {
+            background: #2d2a24;
+            margin-top: 70px;
+            padding: 40px 0 30px;
+            color: #fdebd0;
+            border-radius: 48px 48px 0 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .footer-logo h3 {
+            color: #ffb347;
+            font-size: 1.6rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: #ffd89a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-copy {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.8rem;
+            border-top: 1px solid #4f4336;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .hero-text h2 {
+                font-size: 1.9rem;
+            }
+            .cart-button span:not(.cart-count) {
+                display: none;
+            }
+            .cart-button {
+                padding: 12px 16px;
+            }
+            .cart-count {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- navbar -->
+    <div class="navbar">
+        <div class="logo">
+            <h1>👕 UmuakaFashion</h1>
+            <p>Uwe umuaka na-atọ ụtọ</p>
+        </div>
+        <div class="cart-btn-wrapper">
+            <button class="cart-button" id="openCartBtn">
+                <span class="cart-icon">🛒</span>
+                <span>Ụgbọ ahịa</span>
+                <span class="cart-count" id="cartCountDisplay">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- hero section -->
+    <div class="hero">
+        <div class="hero-text">
+            <h2>✨ Uwe mara mma ✨</h2>
+            <p>Maka ụmụaka ndị nwere ọmarịcha ụdị! Nweta uwe kacha mma na ọnụahịa dị ọnụ.</p>
+        </div>
+        <div class="hero-emoji">
+            🧸🌈
+        </div>
+    </div>
+
+    <!-- ebe ana ere (product grid) -->
+    <div class="section-title"><span>⭐ Ihe anyị na-ere taa ⭐</span></div>
+    <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>👧🏾 UmuakaFashion 👦🏿</h3>
+                <p>Uwe obi ụtọ maka ụmụaka Africa</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Banyere anyị</a>
+                <a href="#">Kpọtụrụ anyị</a>
+                <a href="#">Returns</a>
+            </div>
+        </div>
+        <div class="footer-copy">
+            © 2025 Uwa Umuaka - Ebe ana ere uwe umuaka. Ọṅụ na ọchị!
+        </div>
+    </div>
+</footer>
+
+<!-- cart modal overlay -->
+<div id="cartModal" class="cart-overlay">
+    <div class="cart-modal">
+        <div class="cart-header">
+            <h3>🛍️ Ngwa ahịa gị</h3>
+            <button class="close-cart" id="closeCartBtn">&times;</button>
+        </div>
+        <div id="cartItemsContainer" class="cart-items-list">
+            <!-- cart items go here dynamically -->
+            <div class="empty-cart-msg">Ụgbọ ahịa gị dị tọgbọrọ efu 🧺</div>
+        </div>
+        <div id="cartTotalPrice" class="cart-total">Ngụkọta: ₦0</div>
+        <div class="cart-actions">
+            <button id="clearCartBtn" class="clear-cart-btn">🗑️ Hichapụ ihe niile</button>
+            <button id="checkoutBtn" class="checkout-btn">✔️ Zụọ ugbu a</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ----- DATA : ihe ana ere (atumatu) -----
+    const products = [
+        {
+            id: 1,
+            name: "T-Shirt okike 🌿",
+            description: "Oji na akwụkwọ ndụ, 100% owu, dị nro n'ahụ ụmụaka.",
+            price: 4500,
+            emoji: "👕🌿",
+            category: "shirt"
+        },
+        {
+            id: 2,
+            name: "Uwe elu ụmụ nwanyị",
+            description: "Uwe mara mma nwere ihe osise ụmụ anụmanụ, size 4-6.",
+            price: 6200,
+            emoji: "👗🦄",
+            category: "dress"
+        },
+        {
+            id: 3,
+            name: "Jogger set (nwa nwoke)",
+            description: "Uwe egwuregwu na-ekuku ume, nwere eriri eji adọta.",
+            price: 7800,
+            emoji: "🏃‍♂️👕",
+            category: "sport"
+        },
+        {
+            id: 4,
+            name: "Sweater anụ ọhịa",
+            description: "Sweater dị ọkụ na ihu ọhịa bekee, maka oyi.",
+            price: 8900,
+            emoji: "🐻🧥",
+            category: "sweater"
+        },
+        {
+            id: 5,
+            name: "Jumpsuit nwa ọhụrụ",
+            description: "Jumpsuit nwere bọtịnụ, dị nro na nke na-adọrọ adọrọ.",
+            price: 5300,
+            emoji: "👶🐘",
+            category: "baby"
+        },
+        {
+            id: 6,
+            name: "Kpuchie isi & uwe mmiri",
+            description: "Uwe mmiri na-egbuke egbuke + okpu anwụ.",
+            price: 7200,
+            emoji: "🏖️👒",
+            category: "summer"
+        }
+    ];
+
+    // Cart state: { id, quantity, name, price, emoji }
+    let cart = [];
+
+    // DOM elements
+    const productsGrid = document.getElementById("productsGrid");
+    const cartCountSpan = document.getElementById("cartCountDisplay");
+    const cartModal = document.getElementById("cartModal");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartTotalPriceSpan = document.getElementById("cartTotalPrice");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    // Helper: save cart to localStorage (optional)
+    function saveCart() {
+        localStorage.setItem("kidshop_cart", JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function loadCart() {
+        const saved = localStorage.getItem("kidshop_cart");
+        if (saved) {
+            try {
+                cart = JSON.parse(saved);
+            } catch(e) { cart = []; }
+        } else {
+            cart = [];
+        }
+        updateCartUI();
+    }
+
+    // update cart count badge & main cart modal display
+    function updateCartUI() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCountSpan.innerText = totalItems;
+        renderCartModal();
+    }
+
+    // render cart modal content
+    function renderCartModal() {
+        if (!cartItemsContainer) return;
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = `<div class="empty-cart-msg">🧸 Ụgbọ ahịa gị dị tọgbọrọ efu! Tinye ihe ụmụaka chọrọ 🛍️</div>`;
+            cartTotalPriceSpan.innerText = `Ngụkọta: ₦0`;
+            return;
+        }
+
+        let itemsHtml = "";
+        let total = 0;
+        cart.forEach((item, idx) => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            itemsHtml += `
+                <div class="cart-item" data-id="${item.id}">
+                    <div class="cart-item-info">
+                        <span class="cart-item-title">${item.emoji || "🧸"} ${item.name}</span>
+                        <span class="cart-item-price">₦${item.price.toLocaleString()} x ${item.quantity}</span>
+                    </div>
+                    <div class="item-quantity-control">
+                        <button class="decr-item" data-id="${item.id}">-</button>
+                        <span style="min-width:24px; text-align:center">${item.quantity}</span>
+                        <button class="incr-item" data-id="${item.id}">+</button>
+                        <button class="remove-item" data-id="${item.id}" style="background:#ffcd94; border:none; border-radius:30px; width:28px; font-weight:bold;">🗑️</button>
+                    </div>
+                </div>
+            `;
+        });
+        cartItemsContainer.innerHTML = itemsHtml;
+        cartTotalPriceSpan.innerText = `Ngụkọta: ₦${total.toLocaleString()}`;
+
+        // attach events to +/- and remove inside modal
+        document.querySelectorAll(".incr-item").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.getAttribute("data-id"));
+                updateQuantity(id, 1);
+            });
+        });
+        document.querySelectorAll(".decr-item").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.getAttribute("data-id"));
+                updateQuantity(id, -1);
+            });
+        });
+        document.querySelectorAll(".remove-item").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.getAttribute("data-id"));
+                removeItemCompletely(id);
+            });
+        });
+    }
+
+    function updateQuantity(productId, delta) {
+        const index = cart.findIndex(item => item.id === productId);
+        if (index !== -1) {
+            const newQty = cart[index].quantity + delta;
+            if (newQty <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = newQty;
+            }
+            saveCart();
+            updateCartUI();
+        }
+    }
+
+    function removeItemCompletely(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        saveCart();
+        updateCartUI();
+    }
+
+    function addToCart(product) {
+        const existing = cart.find(item => item.id === product.id);
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                quantity: 1,
+                emoji: product.emoji
+            });
+        }
+        saveCart();
+        updateCartUI();
+        // show small feedback animation on cart button (optional)
+        const cartBtn = document.getElementById("openCartBtn");
+        cartBtn.style.transform = "scale(1.05)";
+        setTimeout(() => { cartBtn.style.transform = ""; }, 150);
+    }
+
+    // Render products dynamically
+    function renderProducts() {
+        if (!productsGrid) return;
+        productsGrid.innerHTML = "";
+        products.forEach(prod => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.innerHTML = `
+                <div class="product-img">
+                    <div class="product-emoji">${prod.emoji}</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${prod.name}</div>
+                    <div class="product-desc">${prod.description}</div>
+                    <div class="price-cart">
+                        <div class="price">₦${prod.price.toLocaleString()} <small>NAIRA</small></div>
+                        <button class="add-to-cart" data-id="${prod.id}">➕ Tinye</button>
+                    </div>
+                </div>
+            `;
+            productsGrid.appendChild(card);
+        });
+        // attach event listeners to all add-to-cart buttons
+        document.querySelectorAll(".add-to-cart").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.getAttribute("data-id"));
+                const productToAdd = products.find(p => p.id === id);
+                if (productToAdd) {
+                    addToCart(productToAdd);
+                    // optional: play micro-interaction
+                }
+            });
+        });
+    }
+
+    // modal handlers
+    function openModal() {
+        cartModal.classList.add("open");
+        renderCartModal(); // refresh content when opening
+    }
+    function closeModal() {
+        cartModal.classList.remove("open");
+    }
+
+    // clear cart
+    function clearCart() {
+        if (cart.length > 0) {
+            cart = [];
+            saveCart();
+            updateCartUI();
+            renderCartModal();
+        } else {
+            // already empty
+        }
+    }
+    function checkoutAction() {
+        if (cart.length === 0) {
+            alert("🔔 Ụgbọ ahịa gị efu! Biko tinye uwe ụmụaka tupu ịzụ ahịa. 😊");
+            return;
+        }
+        alert(`🎉 Daalụ maka ịzụ ahịa! Ngụkọta: ₦${cart.reduce((sum, i) => sum + (i.price * i.quantity), 0).toLocaleString()}\nAnyị ga-akpọtụrụ gị n'oge na-adịghị anya. Nwee ezigbo ụbọchị! 🌟`);
+        // optional: clear cart after checkout? but keep per design? we can keep or clear? Usually clear or keep but for demo best clear
+        cart = [];
+        saveCart();
+        updateCartUI();
+        closeModal();
+    }
+
+    // event listeners
+    openCartBtn.addEventListener("click", openModal);
+    closeCartBtn.addEventListener("click", closeModal);
+    cartModal.addEventListener("click", (e) => {
+        if (e.target === cartModal) closeModal();
+    });
+    clearCartBtn.addEventListener("click", clearCart);
+    checkoutBtn.addEventListener("click", checkoutAction);
+
+    // initialize everything
+    function init() {
+        renderProducts();
+        loadCart();   // loads from localStorage and updates UI
+    }
+
+    init();
+</script>
+</body>
+</html>
